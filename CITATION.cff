@@ -3,12 +3,12 @@ message: "If you use this software, please cite it as below."
 authors:
   - family-names: "Sulyan"
     given-names: "Bastien"
-    affiliation: "Sunasty"
+    affiliation: "Sunasty Labs"
 title: "sunasty-color-math"
-version: 1.0.1
-date-released: 2026-10-24
-url: "https://sunasty.com"
-repository-code: "https://github.com/bsulyan/sunasty-color-math-rs"
+version: 1.0.2
+date-released: 2026-11-29
+url: "https://sunasty.com/color-picker/"
+repository-code: "https://github.com/sunasty-labs/color-math-rs"
 license: MIT
 keywords:
   - "color-spaces"

@@ -1,10 +1,10 @@
 {
-  "title": "sunasty-color-math-rs: sRGB, OKLCH, and WCAG 2.1 Contrast Calculation in Rust",
-  "description": "Zero-dependency Rust crate for sRGB gamma linearization, relative luminance, and WCAG 2.1 contrast calculation. Developed for the Sunasty web tools platform.",
+  "title": "color-math-rs: sRGB, OKLCH, and WCAG 2.1 Contrast Calculation in Rust",
+  "description": "Zero-dependency Rust crate for sRGB gamma linearization, OKLCH conversions, relative luminance, and WCAG 2.1 contrast calculation. Developed for the Sunasty web tools platform.",
   "creators": [
     {
       "name": "Sulyan, Bastien",
-      "affiliation": "Sunasty"
+      "affiliation": "Sunasty Labs"
     }
   ],
   "access_right": "open",
@@ -18,12 +18,12 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://sunasty.com",
+      "identifier": "https://sunasty.com/color-picker/",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/bsulyan/sunasty-color-math-rs",
+      "identifier": "https://github.com/sunasty-labs/color-math-rs",
       "relation": "isDerivedFrom",
       "scheme": "url"
     }

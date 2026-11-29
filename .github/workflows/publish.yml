@@ -1,9 +1,8 @@
 name: Publish to crates.io
 
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [published]
   workflow_dispatch:
 
 jobs:
@@ -12,6 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - name: Verify Cargo.toml version matches release tag
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const toml = fs.readFileSync('Cargo.toml', 'utf8');
+            const m = toml.match(/^version\s*=\s*\"([^\"]+)\"/m);
+            if (!m) throw new Error('Missing version in Cargo.toml');
+            const tag = process.env.GITHUB_REF_NAME || '';
+            if (process.env.GITHUB_EVENT_NAME === 'release' && tag !== 'v' + m[1]) {
+              throw new Error('Tag mismatch: tag=' + tag + ' Cargo.toml=' + m[1]);
+            }
+          "
+      - run: cargo test
       - name: Publish to crates.io
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

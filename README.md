@@ -10,7 +10,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-sunasty-color-math = "1.0.0"
+sunasty-color-math = "1.0.2"
 ```
 
 ## Quick Start
@@ -22,20 +22,23 @@ fn main() {
     let teal = Rgb::from_hex("#0F766E").unwrap();
     let white = Rgb::new(255, 255, 255);
 
+    let oklch = teal.to_oklch();
     let ratio = teal.contrast_ratio(&white);
     let conformance = WcagConformance::evaluate(ratio);
 
+    println!("OKLCH: oklch({} {} {})", oklch.l, oklch.c, oklch.h);
     println!("Contrast ratio: {}:1", ratio);
     println!("Passes WCAG AA: {}", conformance.aa_normal);
 }
 ```
 
-## Related Tools
+## Documentation & Related Tools
 
+- [Docs.rs API Reference](https://docs.rs/sunasty-color-math)
+- [Sunasty Labs Multi-Language Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/rust-color-math/)
 - [Sunasty Color Picker & Palette Extractor](https://sunasty.com/color-picker/)
 - [Sunasty Developer Utilities](https://sunasty.com/dev/)
-- [Ulysan](https://ulysan.fr)
 
 ## License
 
-MIT © [Bastien Sulyan](https://ulysan.fr)
+MIT © [Bastien Sulyan](https://bsulyan.github.io/)
